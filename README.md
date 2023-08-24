@@ -378,3 +378,18 @@ console propel:install
 frontend:zed:install-dependencies
 frontend:zed:build
 ```
+
+### Build Yves frontend
+
+```
+frontend:yves:install-dependencies
+frontend:yves:build
+```
+
+### Build MP frontend
+
+```
+frontend:mp:install-dependencies
+frontend:mp:build
+```
+
