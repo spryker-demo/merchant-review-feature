@@ -5,11 +5,11 @@
     "license": "proprietary",
     "require": {
         "php": ">=8.0",
-        "spryker-demo/merchant-review": "*",
-        "spryker-demo/merchant-review-gui": "*",
-        "spryker-demo/merchant-review-merchant-portal-gui": "*",
-        "spryker-demo/merchant-review-search": "*",
-        "spryker-demo/merchant-review-widget": "*"
+        "spryker-demo/merchant-review": "^1.1.0",
+        "spryker-demo/merchant-review-gui": "^1.1.0",
+        "spryker-demo/merchant-review-merchant-portal-gui": "^1.1.0",
+        "spryker-demo/merchant-review-search": "^1.1.0",
+        "spryker-demo/merchant-review-widget": "^1.1.0"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
