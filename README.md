@@ -16,8 +16,8 @@ composer require spryker-demo/merchant-review-feature
 
 ```
 $config[KernelConstants::CORE_NAMESPACES] = [
-    ...
     'SprykerDemo',
+    ...
 ];
 ```
 
@@ -50,7 +50,7 @@ public function getRouteProvider(): array
 ```
 # src/Pyz/Yves/ShopApplication/ShopApplicationDependencyProvider.php
 
-use SprykerDemo\Yves\MerchantReviewWidget\Plugin\Router\MerchantReviewWidgetRouteProviderPlugin;
+use SprykerDemo\Yves\MerchantReviewWidget\Widget\MerchantReviewWidget;
 
 // ...
 
@@ -58,7 +58,7 @@ protected function getGlobalWidgets(): array
 {
     return [
         // ...
-        MerchantReviewWidgetRouteProviderPlugin::class,
+        MerchantReviewWidget::class,
     ];
 });
 
@@ -162,7 +162,7 @@ protected function getProcessorMessagePlugins(Container $container): array
 
 ```
 
-### Wire acl plugins
+### Configure ACL
 
 ```
 # src/Pyz/Zed/AclMerchantPortal/AclMerchantPortalDependencyProvider.php
@@ -185,6 +185,19 @@ protected function getMerchantAclRuleExpanderPlugins(): array
     return [
         // ...
         new MerchantReviewMerchantPortalGuiMerchantAclRuleExpanderPlugin(),
+    ];
+}
+
+```
+
+```
+# src/Pyz/Zed/Acl/AclConfig.php
+
+protected function addPyzMerchantPortalInstallerRules(array $installerRules): array
+{
+    return [
+        // ...
+        'merchant-review-merchant-portal-gui',
     ];
 }
 
