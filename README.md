@@ -93,25 +93,52 @@ use SprykerDemo\Client\MerchantReviewSearch\Plugin\Elasticsearch\ResultFormatter
 use SprykerDemo\Client\MerchantReviewSearch\Plugin\Elasticsearch\ResultFormatter\RatingAggregationResultFormatterPlugin;
 // ...
 
-public function getMerchantReviewsQueryExpanderPlugins(): EventSubscriberCollectionInterface
-{
-    return [
-            // ...
-            new PaginatedQueryExpanderPlugin(),
-            new RatingAggregationQueryExpanderPlugin(),
-            new SortByCreatedAtQueryExpanderPlugin(),
-    ];
-});
+    /**
+     * @return array<\Spryker\Client\SearchExtension\Dependency\Plugin\QueryExpanderPluginInterface>
+     */
+    public function getMerchantReviewsQueryExpanderPlugins(): EventSubscriberCollectionInterface
+    {
+        return [
+                // ...
+                new PaginatedQueryExpanderPlugin(),
+                new RatingAggregationQueryExpanderPlugin(),
+                new SortByCreatedAtQueryExpanderPlugin(),
+        ];
+    }
+    
+    /**
+     * @return array<\Spryker\Client\SearchExtension\Dependency\Plugin\ResultFormatterPluginInterface>
+     */
+    public function getMerchantReviewsSearchResultFormatterPlugins(): array
+    {
+        return [
+                // ...
+                new MerchantReviewsResultFormatterPlugin(),
+                new PaginatedResultFormatterPlugin(),
+                new RatingAggregationResultFormatterPlugin(),
+        ];
+    }
 
-public function getMerchantReviewsSearchResultFormatterPlugins(): array
-{
-    return [
-            // ...
-            new MerchantReviewsResultFormatterPlugin(),
-            new PaginatedResultFormatterPlugin(),
+    /**
+     * @return array<\Spryker\Client\SearchExtension\Dependency\Plugin\QueryExpanderPluginInterface>
+     */
+    protected function getMerchantRatingAggregationQueryExpanderPlugins(): array
+    {
+        return [
+            new LocalizedQueryExpanderPlugin(),
+            new RatingAggregationQueryExpanderPlugin(),
+        ];
+    }
+
+    /**
+     * @return array<\Spryker\Client\SearchExtension\Dependency\Plugin\ResultFormatterPluginInterface>
+     */
+    protected function getMerchantRatingAggregationResultFormatterPlugins(): array
+    {
+        return [
             new RatingAggregationResultFormatterPlugin(),
-    ];
-}
+        ];
+    }
 ```
 
 ### Wire publisher plugins
