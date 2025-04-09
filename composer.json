@@ -4,7 +4,7 @@
     "description": "Merchant review [feature]",
     "license": "proprietary",
     "require": {
-        "php": ">=8.0",
+        "php": ">=8.2",
         "spryker-demo/merchant-review": "^1.1.0",
         "spryker-demo/merchant-review-gui": "^1.1.0",
         "spryker-demo/merchant-review-merchant-portal-gui": "^1.1.0",

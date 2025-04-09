@@ -1,6 +1,5 @@
 # MerchantReviewFeature Module
-[![Latest Stable Version](https://poser.pugx.org/spryker-demo/import-process-feature/v/stable.svg)](https://packagist.org/packages/spryker-demo/import-process-feature)
-[![Minimum PHP Version](https://img.shields.io/badge/php-%3E%3D%207.4-8892BF.svg)](https://php.net/)
+[![Minimum PHP Version](https://img.shields.io/badge/php-%3E%3D%208.2-8892BF.svg)](https://php.net/)
 
 Merchant Review Feature
 
@@ -105,7 +104,7 @@ use SprykerDemo\Client\MerchantReviewSearch\Plugin\Elasticsearch\ResultFormatter
                 new SortByCreatedAtQueryExpanderPlugin(),
         ];
     }
-    
+
     /**
      * @return array<\Spryker\Client\SearchExtension\Dependency\Plugin\ResultFormatterPluginInterface>
      */
